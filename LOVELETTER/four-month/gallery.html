@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Memories | Love Note</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Parisienne&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff2f7;
+      --surface: rgba(255, 255, 255, 0.95);
+      --pink: #d5166f;
+      --pink-soft: #ffe0f0;
+      --text: #4f2c57;
+      --muted: #7d5981;
+      --shadow: 0 18px 40px rgba(213, 22, 111, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #fff8fb 0%, #ffe4f0 40%, #f9d5ea 100%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 0 0 28px;
+    }
+
+    .page {
+      width: min(390px, 100%);
+      padding: 18px 16px 0;
+    }
+
+    .title-group {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .title-group p {
+      margin: 10px auto 0;
+      max-width: 260px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: 0 12px 24px rgba(212, 22, 110, 0.14);
+    }
+
+    .card-content {
+      padding-top: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .card-text {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .horizontal-section {
+      margin: 22px 0 0;
+    }
+
+    .h-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+      margin: 0 -4px;
+    }
+
+    .h-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .h-scroll::-webkit-scrollbar-thumb {
+      background: rgba(213, 22, 111, 0.35);
+      border-radius: 999px;
+    }
+
+    .h-card {
+      flex: 0 0 72%;
+      scroll-snap-align: center;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      min-width: 240px;
+    }
+
+    .h-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .h-card-body {
+      padding: 12px 14px 16px;
+    }
+
+    .h-card-title {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.98rem;
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .h-card-text {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.7;
+    }
+
+    .section-footer {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .section-footer h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .section-footer p {
+      margin: 8px auto 0;
+      max-width: 280px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .video-card {
+      margin: 18px 0;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      max-width: 280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .video-card video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      display: block;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .video-label {
+      padding: 12px 14px;
+      color: var(--pink);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .cta-btn {
+      margin: 20px auto 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: white;
+      background: linear-gradient(180deg, #ff82c7 0%, #ff3f8f 100%);
+      box-shadow: 0 18px 32px rgba(213, 22, 111, 0.24);
+      cursor: pointer;
+    }
+
+    .cta-btn span {
+      font-size: 1.05rem;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .emoji-burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .emoji-burst span {
+      position: absolute;
+      font-size: 1.3rem;
+      opacity: 0;
+      animation: floatUp 2.2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      60% { opacity: 1; }
+      100% { transform: translateY(-140vh) scale(1.4); opacity: 0; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 105, 178, 0.2);
+      color: var(--pink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 340px) {
+      .page { padding: 18px 12px 0; }
+      .h-card { min-width: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div style="display:flex; justify-content:flex-end; margin-bottom: 10px;">
+      <a href="index.html" style="color: var(--pink); font-weight: 700; text-decoration: none; font-size: 0.88rem;">← Kembali</a>
+    </div>
+
+    <div class="title-group">
+      <h1>Our Memories ✨</h1>
+      <p>fotonya random, tapi punya banyak makna</p>
+    </div>
+
+    <div class="card">
+      <img src="../assets/images/first-hangout.jpg" alt="First hangout memory" />
+      <div class="card-content">
+        <p class="card-title">First Hangout</p>
+        <p class="card-text">emm, ini kok bisa terjadi yaa</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="../assets/images/first-photo.jpg" alt="First photo memory" />
+      <div class="card-content">
+        <p class="card-title">First Photo</p>
+        <p class="card-text">wah ini gak ada planning tiba tiba udah fotbar aja</p>
+      </div>
+    </div>
+
+    <div class="horizontal-section">
+      <div class="badge">Our Memories ✨</div>
+      <div class="h-scroll">
+        <div class="h-card">
+          <img src="../assets/images/gallery-1.jpg" alt="Memory 1" />
+        </div>
+        <div class="h-card">
+          <img src="../assets/images/gallery-2.jpg" alt="Memory 2" />
+        </div>
+        <div class="h-card">
+          <img src="../assets/images/gallery-3.jpg" alt="Memory 3" />
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <video controls autoplay loop muted playsinline src="video/potrait.mp4" poster="https://via.placeholder.com/280x500/ffd9ea/ff8ac7?text=Video+Portrait"></video>
+      <div class="video-label">Video Kenangan Portrait</div>
+    </div>
+
+    <div class="section-footer">
+      <h2>And more coming soon!!</h2>
+      <p>ini baru prolog dari cerita kita berdua, semoga ceritanya berlanjut terus yaaa</p>
+    </div>
+
+    <div style="text-align:center; position: relative;">
+      <button class="cta-btn" id="hugButton">
+        <span>🤗</span>
+         Peluk Jarak Jauh
+      </button>
+      <div class="emoji-burst" id="emojiBurst"></div>
+    </div>
+    <audio id="navClickAudio" src="audio/click.mp3" preload="auto"></audio>
+  </div>
+  <script>
+    const hugButton = document.getElementById('hugButton');
+    const emojiBurst = document.getElementById('emojiBurst');
+    const clickAudio = document.getElementById('navClickAudio');
+
+    const playClickSound = () => {
+      if (!clickAudio) return;
+      clickAudio.currentTime = 0;
+      clickAudio.play().catch(() => {});
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest('a[href], button');
+      if (!target) return;
+
+      playClickSound();
+
+      if (target.tagName === 'A' && target.getAttribute('href')) {
+        const href = target.getAttribute('href');
+        const isInternal = !href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.startsWith('#');
+        if (isInternal) {
+          event.preventDefault();
+          setTimeout(() => {
+            window.location.href = href;
+          }, 140);
+        }
+      }
+    });
+
+    hugButton.addEventListener('click', () => {
+      playClickSound();
+
+      const emotions = ['🤗', '💖', '❤️', '💕', '🥰'];
+      for (let i = 0; i < 10; i++) {
+        const emoji = document.createElement('span');
+        emoji.textContent = emotions[Math.floor(Math.random() * emotions.length)];
+        const left = 20 + Math.random() * 60;
+        emoji.style.left = `${left}%`;
+        emoji.style.top = '50%';
+        emoji.style.transform = `translateX(-50%) scale(${0.8 + Math.random() * 0.4})`;
+        emoji.style.animationDelay = `${i * 0.05}s`;
+        emojiBurst.appendChild(emoji);
+
+        setTimeout(() => {
+          emoji.remove();
+        }, 2200);
+      }
+    });
+  </script>
+</body>
+</html>

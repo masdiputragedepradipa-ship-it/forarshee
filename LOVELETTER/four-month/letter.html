@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surat Untukmu | Love Note</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" crossorigin href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Parisienne&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff2f7;
+      --surface: rgba(255, 255, 255, 0.96);
+      --pink: #d4166e;
+      --pink-soft: #ffdaf0;
+      --text: #4d1a42;
+      --text-muted: #6e4a67;
+      --shadow: 0 22px 40px rgba(212, 22, 110, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #fff7fb 0%, #ffe3ee 40%, #f9d5e8 100%);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 0 0 30px;
+    }
+
+    .page {
+      width: min(390px, 100%);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 18px 0;
+    }
+
+    .nav-title {
+      font-family: 'Parisienne', cursive;
+      font-size: 1.5rem;
+      color: var(--pink);
+      letter-spacing: 0.02em;
+    }
+
+    .music-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff8bb6 0%, #db2571 100%);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 16px 30px rgba(219, 37, 113, 0.18);
+    }
+
+    .card {
+      margin: 18px;
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      padding: 24px 20px 28px;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.8), transparent 35%);
+      pointer-events: none;
+    }
+
+    .letter-title {
+      font-family: 'Parisienne', cursive;
+      font-size: 3.2rem;
+      font-weight: 400;
+      margin: 0 0 18px;
+      color: var(--pink);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .photo-frame {
+      position: relative;
+      margin: 0 auto 22px;
+      max-width: 320px;
+      width: calc(100% - 28px);
+      background: #fff;
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 16px 30px rgba(150, 53, 91, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      width: 28px;
+      height: 28px;
+      background: #ff8ac7;
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(212, 22, 110, 0.2);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 0.95rem;
+      content: '❤️';
+    }
+
+    .photo {
+      width: 100%;
+      height: min(280px, 72vw);
+      object-fit: cover;
+      object-position: center;
+      border-radius: 20px;
+      display: block;
+      box-shadow: 0 12px 24px rgba(212, 22, 110, 0.16);
+    }
+
+    .photo-caption {
+      margin-top: 14px;
+      font-family: 'Parisienne', cursive;
+      font-size: 1.1rem;
+      text-align: center;
+      color: var(--pink);
+    }
+
+    .message {
+      margin-top: 18px;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .message strong {
+      color: var(--text);
+    }
+
+    .message + .message {
+      margin-top: 16px;
+    }
+
+    .signature {
+      margin-top: 26px;
+      text-align: center;
+      font-family: 'Parisienne', cursive;
+      color: var(--pink);
+      font-size: 1.4rem;
+    }
+
+    .signature + .sender {
+      margin-top: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #bf7a9c;
+      letter-spacing: 0.08em;
+    }
+
+    .photo-caption span {
+      display: inline-block;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 360px) {
+      .card { padding: 20px 16px 26px; }
+      .letter-title { font-size: 2.8rem; }
+      .photo-frame { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav">
+      <div class="nav-title">Love Note</div>
+      <button class="music-button" type="button">▶ Musik</button>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; margin: 0 18px 8px;">
+      <a href="index.html" style="color: var(--pink); font-weight: 700; text-decoration: none; font-size: 0.88rem;">← Kembali</a>
+    </div>
+
+    <div class="card">
+      <h1 class="letter-title">Haii Sayang!!</h1>
+
+      <div class="photo-frame">
+        <img class="photo" src="../assets/images/first-photo.jpg" alt="Foto pasangan bersama" />
+        <div class="photo-caption">Happy Four Months</div>
+      </div>
+
+      <p class="message">Wah udah empat bulan aja, waktu berjalan cukup cepat and kamu masih tetep stay sama aku, makasih ya sayang. Banyak hal hal udah kita lewatin yah, mulai dari hangout bareng, berantem bahkan nangis, tapi yang sering nangis kamu sih, haha! tapi dibalik itu semua aku bersyukur masih bareng kamu, dan semoga kedepannya juga.</p>
+      <p class="message"><em>Every little moment worth a lot with you, i just want to say thanks a lot for becoming to my life. You still my first experience in a serious relationship, teach me a lot what it means to be a responsible man. Pardon me if sometimes i hurt your feelings. You are my favorite person in every lifetime, i hope i can be with you for a long long time.</em></p>
+
+      <div class="signature">Love you always,</div>
+      <div class="sender">From : Pladipow</div>
+    </div>
+  </div>
+  <audio id="navClickAudio" src="audio/click.mp3" preload="auto"></audio>
+  <script>
+    const clickAudio = document.getElementById('navClickAudio');
+    const playClickSound = () => {
+      if (!clickAudio) return;
+      clickAudio.currentTime = 0;
+      clickAudio.play().catch(() => {});
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target.closest('a[href], button');
+      if (!target) return;
+
+      playClickSound();
+
+      if (target.tagName === 'A' && target.getAttribute('href')) {
+        const href = target.getAttribute('href');
+        const isInternal = !href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.startsWith('#');
+        if (isInternal) {
+          event.preventDefault();
+          setTimeout(() => {
+            window.location.href = href;
+          }, 140);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
